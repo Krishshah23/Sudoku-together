@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Sudoku Together — play solo or solve with friends</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%233d6fe0'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>9</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/"><span class="logo-mark">9</span>Sudoku<span class="logo-accent">Together</span></a>
+    <button id="btnFriend" class="pill">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.7 0-8 1.3-8 4v3h10v-3c0-1 .4-1.9 1.1-2.6C10 13.2 8.8 13 8 13Zm8 0c-.3 0-.7 0-1.1.1 1.3.9 2.1 2.2 2.1 3.9v3h7v-3c0-2.7-5.3-4-8-4Z"/></svg>
+      <span id="btnFriendLabel">Play with a friend</span>
+    </button>
+  </header>
+
+  <main class="wrap">
+    <div class="diffbar">
+      <span class="muted">Difficulty:</span>
+      <nav id="diffs"></nav>
+    </div>
+
+    <div class="game">
+      <section class="left">
+        <div class="statsbar">
+          <div class="stat"><span class="muted">Mistakes</span> <b id="mistakes">0/3</b></div>
+          <div class="stat"><span class="muted">Score</span> <b id="score">0</b></div>
+          <div class="stat time">
+            <span id="time">00:00</span>
+            <button id="btnPause" class="icon-btn" title="Pause (P)" aria-label="Pause">
+              <svg viewBox="0 0 24 24" width="14" height="14"><path id="pauseIcon" fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div id="board" aria-label="Sudoku board"></div>
+          <div id="pauseOverlay" class="hidden">
+            <button id="btnResume" class="play" aria-label="Resume">
+              <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+            </button>
+            <p id="pauseText">Game paused</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right">
+        <div class="tools">
+          <button class="tool" id="tUndo" title="Undo (Ctrl+Z)">
+            <span class="tool-ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.5 8c-2.6 0-5 1-6.9 2.6L2 7v9h9l-3.6-3.6A8 8 0 0 1 20.1 16l2.4-.8A10.5 10.5 0 0 0 12.5 8Z"/></svg></span>
+            <span>Undo</span>
+          </button>
+          <button class="tool" id="tErase" title="Erase (Backspace)">
+            <span class="tool-ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="m16.2 3.6 5.2 5.2c.8.8.8 2 0 2.8L12 21h8v2H8l-5.4-5.4c-.8-.8-.8-2 0-2.8L13.4 3.6c.8-.8 2-.8 2.8 0ZM4 16.2 8.8 21h.4l3.6-3.6-5.6-5.6L4 16.2Z"/></svg></span>
+            <span>Erase</span>
+          </button>
+          <button class="tool" id="tNotes" title="Notes (N)">
+            <span class="tool-ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 17.3V21h3.8L17.8 9.9l-3.7-3.7L3 17.3ZM20.7 7c.4-.4.4-1 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7L20.7 7Z"/></svg><b class="badge" id="notesBadge">OFF</b></span>
+            <span>Notes</span>
+          </button>
+          <button class="tool" id="tHint" title="Hint (H)">
+            <span class="tool-ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 21h6v-1H9v1Zm3-19a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2Z"/></svg><b class="badge" id="hintBadge">3</b></span>
+            <span>Hint</span>
+          </button>
+        </div>
+
+        <div id="numpad"></div>
+        <button id="btnNew" class="primary big">New Game</button>
+
+        <section id="coop" class="card"></section>
+      </aside>
+    </div>
+
+    <section class="howto">
+      <h2>How to play</h2>
+      <p>Fill every row, column and 3×3 box with the numbers 1–9, each exactly once. Click a cell, then a number. Use <b>Notes</b> to pencil in candidates. Three mistakes and the game is over.</p>
+      <p><b>Co-op:</b> press <i>Play with a friend</i>, create a room and send the invite link. You share one board, one timer and one mistake counter — each player's numbers show in their own color, and you can see where your friend is looking.</p>
+      <p class="muted small">Keyboard: arrows move · 1–9 enter · Backspace erases · N notes · H hint · Ctrl+Z undo · P pause</p>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-box" id="modalBox"></div></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="sudoku.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

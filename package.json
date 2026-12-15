@@ -1,0 +1,16 @@
+{
+  "name": "sudoku-together",
+  "version": "1.0.0",
+  "description": "Classic Sudoku with a real-time co-op mode so friends can solve the same puzzle together.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.23.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
