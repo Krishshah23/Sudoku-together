@@ -2,6 +2,8 @@
 
 Classic Sudoku with a real-time **co-op mode**: you and your friends solve the same board at once.
 
+**Play it live: https://sudoku.kreesh.me**
+
 ## Run it
 
 ```
